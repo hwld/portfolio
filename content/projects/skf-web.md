@@ -1,11 +1,17 @@
 ---
+type: featured
 title: skf-web
 createdAt: 2025-05-14
-tags: []
+tags: [TypeScript,React Router,tailwindcss,Base UI, Monaco Editor, PGlite]
 imageSrc: /screenshots/skf-web-play.png
 summary: データサイエンス100本ノックのSQLをブラウザで解くためのWebアプリです。
 projectUrl: https://skf-web.pages.dev/
 githubUrl: https://github.com/hwld/skf-web
+featuredDesc: |-
+  データサイエンス100本ノックのSQLをブラウザで解くためのWebアプリです。
+  バックエンド無しでSQLを実行するためにPGliteを使用しています。
+  シーディングでバイナリを使用することで初期化の時間を短縮しています。
+featuredOrder: 2
 ---
 
 ## 概要

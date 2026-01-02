@@ -22,7 +22,7 @@ const ExternalArticleInfoSchema = z
   .strict();
 
 export const ArticleInfoSchema = InternalArticleInfoSchema.or(
-  ExternalArticleInfoSchema
+  ExternalArticleInfoSchema,
 );
 export type ArticleInfo = z.infer<typeof ArticleInfoSchema> & { slug: string };
 
@@ -37,6 +37,10 @@ const ProjectTag = z.union([
   z.literal("lucia"),
   z.literal("shadcn-ui"),
   z.literal("tailwindcss"),
+  z.literal("PGlite"),
+  z.literal("React Router"),
+  z.literal("Base UI"),
+  z.literal("Monaco Editor"),
 ]);
 export type ProjectTag = z.infer<typeof ProjectTag>;
 
@@ -51,6 +55,10 @@ export const projectTagLinkMap: Map<ProjectTag, string> = new Map([
   ["lucia", "https://lucia-auth.com/"],
   ["shadcn-ui", "https://ui.shadcn.com/"],
   ["tailwindcss", "https://tailwindcss.com/"],
+  ["PGlite", "https://pglite.dev/"],
+  ["React Router", "https://reactrouter.com/"],
+  ["Base UI", "https://base-ui.com/"],
+  ["Monaco Editor", "https://microsoft.github.io/monaco-editor/"],
 ]);
 
 const ProjectInfoBaseSchema = z.object({
@@ -81,7 +89,7 @@ export type FeaturedProjectInfo = z.infer<typeof FeaturedProjectInfoSchema> & {
 };
 
 export const ProjectInfoSchema = NormalProjectInfoSchema.or(
-  FeaturedProjectInfoSchema
+  FeaturedProjectInfoSchema,
 );
 
 export type ProjectInfo = z.infer<typeof ProjectInfoSchema> & { slug: string };
