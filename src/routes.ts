@@ -1,4 +1,4 @@
-export const appUrl = "https://hwld00.web.app";
+export const appUrl = "https://hwld.dev";
 
 export const Routes = {
   home: () => `/` as const,
