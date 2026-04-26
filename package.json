@@ -20,7 +20,7 @@
   "dependencies": {
     "@floating-ui/react": "^0.27.19",
     "@hbsnow/rehype-sectionize": "^1.0.7",
-    "@mantine/hooks": "^8.0.0",
+    "@mantine/hooks": "^9.1.0",
     "@next/third-parties": "16.2.4",
     "@opennextjs/cloudflare": "^1.19.4",
     "@r4ai/remark-callout": "^0.6.2",
