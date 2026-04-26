@@ -22,7 +22,7 @@
     "@hbsnow/rehype-sectionize": "^1.0.7",
     "@mantine/hooks": "^8.0.0",
     "@next/third-parties": "16.2.4",
-    "@opennextjs/cloudflare": "^1.13.1",
+    "@opennextjs/cloudflare": "^1.19.4",
     "@r4ai/remark-callout": "^0.6.2",
     "@shikijs/rehype": "^1.29.2",
     "@types/mdast": "^4.0.4",
@@ -67,7 +67,7 @@
     "tailwindcss-animate": "^1.0.7",
     "tsx": "^4.21.0",
     "typescript": "^5",
-    "wrangler": "^4.50.0"
+    "wrangler": "^4.85.0"
   },
   "overrides": {
     "@types/react": "19.2.14",
