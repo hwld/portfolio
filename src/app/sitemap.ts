@@ -8,7 +8,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: appUrl },
     ...createSitemapEntries(projectInfos, Routes.project),
-    ...createSitemapEntries(articleInfos, Routes.blogDetail),
+    ...createSitemapEntries(
+      articleInfos.filter((info) => !info.isExternal),
+      Routes.blogDetail,
+    ),
   ];
 }
 
