@@ -21,7 +21,7 @@ export const SearchInput = forwardRef<HTMLInputElement, Props>(
           ref={ref}
           autoFocus
           {...props}
-          className="inset-y-0 h-full w-full rounded-sm border border-border bg-input-background pr-2 pl-8 text-sm placeholder:text-foreground-muted focus-visible:border-border-strong focus-visible:outline-hidden"
+          className="inset-y-0 size-full rounded-sm border border-border bg-input-background pr-2 pl-8 text-sm placeholder:text-foreground-muted focus-visible:border-border-strong focus-visible:outline-hidden"
           // NotoSansだと全角アルファベットでbaselineがずれるので
           // style={{ fontFamily: "sans-serif" }}
           placeholder="検索ワードを入力してください..."

@@ -74,7 +74,7 @@ export const DesktopNavbar: React.FC = () => {
     <div className="h-11 w-full rounded-full border-2 border-navbar-border bg-navbar-background p-1 text-navbar-foreground shadow-navbar">
       <div
         ref={navbarRef}
-        className="relative flex h-full w-full items-center gap-0.5"
+        className="relative flex size-full items-center gap-0.5"
         onMouseLeave={handleNavbarMouseLeave}
       >
         <AnimatePresence>
@@ -130,7 +130,7 @@ export const DesktopNavbar: React.FC = () => {
 
 const navbarItem = tv({
   slots: {
-    page: "flex h-full w-full items-center justify-center gap-1 pr-4 pl-3",
+    page: "flex size-full items-center justify-center gap-1 pr-4 pl-3",
     social: "grid size-8 shrink-0 place-items-center rounded-full",
   },
   variants: {
