@@ -8,6 +8,7 @@ import {
   offset,
   size,
   autoUpdate,
+  type FloatingContext,
 } from "@floating-ui/react";
 import { TbMenu2, TbX } from "react-icons/tb";
 import { useEffect, useState } from "react";
@@ -22,15 +23,19 @@ import {
 import { NavbarButton } from "../navbar/button";
 import { Root } from "hast";
 
-export const MobileTocButton: React.FC = () => {
+type Props = Pick<FloatingContext, "open" | "onOpenChange">;
+
+export const MobileTocButton: React.FC<Props> = ({
+  open: isOpen,
+  onOpenChange,
+}) => {
   const { tocHAst } = useToc();
 
-  const [isOpen, setIsOpen] = useState(false);
   const ButtonIcon = isOpen ? TbX : TbMenu2;
 
   const handleClickAnchor = (e: React.MouseEvent) => {
     if (e.target instanceof HTMLAnchorElement) {
-      setIsOpen(false);
+      onOpenChange(false);
     }
   };
 
@@ -38,7 +43,7 @@ export const MobileTocButton: React.FC = () => {
 
   const { refs, floatingStyles, context } = useFloating({
     open: isOpen,
-    onOpenChange: setIsOpen,
+    onOpenChange,
     placement: "top-start",
     middleware: [
       offset(8),
@@ -62,7 +67,7 @@ export const MobileTocButton: React.FC = () => {
   ]);
 
   if (!tocHAst) {
-    return <div className="size-10" />;
+    return <div className="size-11" />;
   }
 
   return (

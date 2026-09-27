@@ -2,7 +2,6 @@ import { TbChevronRight } from "react-icons/tb";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
 import { tv } from "tailwind-variants";
 import { getDetailPageTitle } from "@/lib/get-detail-page-title";
 import type { IconType } from "react-icons/lib";
@@ -12,6 +11,7 @@ import {
   useDismiss,
   useFloating,
   useInteractions,
+  type FloatingContext,
 } from "@floating-ui/react";
 import clsx from "clsx";
 import {
@@ -23,13 +23,17 @@ import {
 import { NavbarSheet, NavbarSheetBody } from "./sheet";
 import { useContentInfo } from "../content/provider";
 
-export const MobileNavbar: React.FC = () => {
+type Props = Pick<FloatingContext, "open" | "onOpenChange">;
+
+export const MobileNavbar: React.FC<Props> = ({
+  open: isOpen,
+  onOpenChange,
+}) => {
   const currentPath = usePathname();
-  const [isOpen, setIsOpen] = useState(false);
 
   const { refs, floatingStyles, context } = useFloating({
     open: isOpen,
-    onOpenChange: setIsOpen,
+    onOpenChange,
     middleware: [offset(8)],
     placement: "top",
   });
@@ -61,7 +65,7 @@ export const MobileNavbar: React.FC = () => {
                     page={page}
                     currentPath={currentPath}
                     onClick={() => {
-                      setIsOpen(false);
+                      onOpenChange(false);
                     }}
                   />
                 );

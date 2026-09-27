@@ -7,7 +7,6 @@ import {
   useState,
   type ComponentPropsWithoutRef,
   forwardRef,
-  useEffect,
 } from "react";
 import {
   FloatingContext,
@@ -27,12 +26,15 @@ import { NavbarButton } from "../navbar/button";
 import { TbSearch } from "react-icons/tb";
 import { PagefindSearchAllResult } from "@/lib/pagefind";
 
-export const SearchSheetTrigger: React.FC = () => {
-  const [isOpen, setIsOpen] = useState(false);
+type SearchSheetTriggerProps = Pick<FloatingContext, "open" | "onOpenChange">;
 
+export const SearchSheetTrigger: React.FC<SearchSheetTriggerProps> = ({
+  open: isOpen,
+  onOpenChange,
+}) => {
   const { refs, floatingStyles, context } = useFloating({
     open: isOpen,
-    onOpenChange: setIsOpen,
+    onOpenChange,
     middleware: [offset(8)],
     placement: "top-end",
   });
@@ -44,20 +46,6 @@ export const SearchSheetTrigger: React.FC = () => {
     dismiss,
   ]);
 
-  useEffect(() => {
-    const handleKeydown = (e: KeyboardEvent) => {
-      if (e.key === "k" && e.metaKey) {
-        e.preventDefault();
-        setIsOpen((s) => !s);
-      }
-    };
-
-    document.addEventListener("keydown", handleKeydown);
-    return () => {
-      document.removeEventListener("keydown", handleKeydown);
-    };
-  }, []);
-
   return (
     <div>
       <SearchSheet
@@ -66,7 +54,7 @@ export const SearchSheetTrigger: React.FC = () => {
         {...getFloatingProps()}
         ref={refs.setFloating}
         style={floatingStyles}
-        onClose={() => setIsOpen(false)}
+        onClose={() => onOpenChange(false)}
       />
       <NavbarButton
         icon={TbSearch}
