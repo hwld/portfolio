@@ -21,9 +21,11 @@ export const Navbar: React.FC = () => {
   return (
     <AnimatePresence mode="popLayout">
       <motion.div
-        className={"fixed bottom-4 left-[50vw] select-none"}
-        initial={{ opacity: 0, y: 10, x: "-50%" }}
-        animate={{ opacity: 1, y: 0, x: "-50%" }}
+        layoutRoot
+        layoutScroll
+        className={"fixed bottom-4 left-[50vw] -translate-x-1/2 select-none"}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
       >
         {isMobile ? (
           <div className="grid grid-cols-[min-content_1fr_min-content] gap-1">

@@ -1,130 +1,49 @@
-import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { LayoutGroup, motion } from "motion/react";
+import { useId, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { forwardRef } from "react";
 import { tv } from "tailwind-variants";
 import { IconType } from "react-icons/lib";
 import { navbarPageLinks, PageLink, navbarSocialLinks } from "./consts";
 
-/**
- * 現在のパスに対応するNavItemへのマーカー。
- * NavItemがホバーされるとホバーされたNavItemに移動し、ホバーが解除されると現在のパスのNavItemに戻る。
- */
-type ActiveMarker = {
-  targetPath: string | undefined;
-  style: {
-    x: number;
-    y: number;
-    height: number | string;
-    width: number;
-  };
-};
-
 export const DesktopNavbar: React.FC = () => {
   const currentPath = usePathname();
-  const navbarRef = useRef<HTMLDivElement>(null);
-
-  // pathとNavItem要素のマッピングを保持する
-  const pathNavItemMap = useRef<Map<string, HTMLAnchorElement>>(new Map());
-
-  const setNavbarItemRef = (node: HTMLAnchorElement | null, path: string) => {
-    if (node) {
-      pathNavItemMap.current.set(path, node);
-    } else {
-      pathNavItemMap.current.delete(path);
-    }
-  };
-
-  const [activeMarker, setActiveMarker] = useState<ActiveMarker>();
-
-  const moveActiveMarker = (targetPath: string) => {
-    const navbarRect = navbarRef.current?.getBoundingClientRect();
-    if (!navbarRect) {
-      return;
-    }
-
-    const navItem = pathNavItemMap.current.get(targetPath);
-
-    if (navItem) {
-      const navItemRect = navItem.getBoundingClientRect();
-      setActiveMarker({
-        targetPath,
-        style: {
-          x: navItemRect.x - navbarRect.x,
-          y: navItemRect.y - navbarRect.y,
-          width: navItemRect.width,
-          height: navItemRect.height,
-        },
-      });
-    } else {
-      setActiveMarker(undefined);
-    }
-  };
-
-  const handleNavbarMouseLeave = () => {
-    moveActiveMarker(currentPath);
-  };
-
-  useEffect(() => {
-    moveActiveMarker(currentPath);
-  }, [currentPath]);
+  const layoutId = useId();
+  const [hoveredPath, setHoveredPath] = useState<string | null>(null);
+  const activePath = hoveredPath ?? currentPath;
 
   return (
-    <div className="h-11 w-full rounded-full border-2 border-navbar-border bg-navbar-background p-1 text-navbar-foreground shadow-navbar">
-      <div
-        ref={navbarRef}
-        className="relative flex size-full items-center gap-0.5"
-        onMouseLeave={handleNavbarMouseLeave}
-      >
-        <AnimatePresence>
-          {activeMarker && (
-            <motion.div
-              className="pointer-events-none absolute rounded-full bg-navbar-foreground"
-              transition={{ type: "spring", duration: 0.55 }}
-              initial={{ ...activeMarker.style, opacity: 0 }}
-              animate={{ ...activeMarker.style, opacity: 1 }}
-              exit={{ opacity: 0, transition: { duration: 0.1 } }}
-            />
-          )}
-        </AnimatePresence>
-        {navbarPageLinks.map((page) => {
-          return (
+    <LayoutGroup id={layoutId}>
+      <div className="h-11 w-full rounded-full border-2 border-navbar-border bg-navbar-background p-1 text-navbar-foreground shadow-navbar">
+        <div
+          className="relative isolate flex size-full items-center gap-0.5"
+          onPointerLeave={() => setHoveredPath(null)}
+        >
+          {navbarPageLinks.map((page) => (
             <NavbarItem
-              ref={(node) => {
-                setNavbarItemRef(node, page.path);
-              }}
-              key={page.title}
+              key={page.path}
               page={page}
               isCurrentPage={page.path === currentPath}
-              activeMarker={activeMarker}
-              onMoveActiveMarker={moveActiveMarker}
-            >
-              {page.title}
-            </NavbarItem>
-          );
-        })}
-        <div className="mx-1 h-2/3 w-0.5 shrink-0 bg-navbar-border" />
-        <div className="flex gap-1">
-          {navbarSocialLinks.map((link) => {
-            return (
+              isActive={page.path === activePath}
+              onHover={() => setHoveredPath(page.path)}
+            />
+          ))}
+          <div className="mx-1 h-2/3 w-0.5 shrink-0 bg-navbar-border" />
+          <div className="flex gap-1">
+            {navbarSocialLinks.map((link) => (
               <NavbarSocialLinkItem
-                ref={(node) => {
-                  setNavbarItemRef(node, link.uniquePath);
-                }}
                 key={link.uniquePath}
-                uniquePath={link.uniquePath}
                 label={link.label}
                 icon={link.icon}
                 href={link.href}
-                activeMarker={activeMarker}
-                onMoveActiveMarker={moveActiveMarker}
+                isActive={link.uniquePath === activePath}
+                onHover={() => setHoveredPath(link.uniquePath)}
               />
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
-    </div>
+    </LayoutGroup>
   );
 };
 
@@ -151,72 +70,82 @@ const navbarItem = tv({
 
 type NavbarItemProps = {
   page: PageLink;
-  children: string;
-  isCurrentPage?: boolean;
-  activeMarker?: ActiveMarker;
-  onMoveActiveMarker?: (targetPath: string) => void;
+  isCurrentPage: boolean;
+  isActive: boolean;
+  onHover: () => void;
 };
 
-const NavbarItem = forwardRef<HTMLAnchorElement, NavbarItemProps>(
-  function NavbarItem(
-    { page, children, isCurrentPage = false, activeMarker, onMoveActiveMarker },
-    ref
-  ) {
-    const isActive = activeMarker?.targetPath === page.path;
-    const itemClass = navbarItem({ isActive }).page();
-    const Icon = isCurrentPage ? page.activeIcon : page.icon;
+const NavbarItem: React.FC<NavbarItemProps> = ({
+  page,
+  isCurrentPage,
+  isActive,
+  onHover,
+}) => {
+  const Icon = isCurrentPage ? page.activeIcon : page.icon;
 
-    const handlePointerEnter = () => {
-      onMoveActiveMarker?.(page.path);
-    };
-
-    return (
-      <Link
-        ref={ref}
-        href={page.path}
-        onPointerEnter={handlePointerEnter}
-        className={itemClass}
-      >
-        <Icon className="size-5" />
-        <div>{children}</div>
-      </Link>
-    );
-  }
-);
+  return (
+    <Link
+      href={page.path}
+      aria-current={isCurrentPage ? "page" : undefined}
+      onPointerEnter={(event) => {
+        if (event.pointerType !== "touch") {
+          onHover();
+        }
+      }}
+      className={navbarItem({ isActive }).page()}
+    >
+      <NavbarMarker isActive={isActive} />
+      <Icon className="size-5" />
+      <div>{page.title}</div>
+    </Link>
+  );
+};
 
 type NavbarSocialLinkItemProps = {
-  uniquePath: string;
   icon: IconType;
   href: string;
-  activeMarker?: ActiveMarker;
-  onMoveActiveMarker: (targetPath: string) => void;
+  isActive: boolean;
+  onHover: () => void;
   label: string;
 };
 
-const NavbarSocialLinkItem = forwardRef<
-  HTMLAnchorElement,
-  NavbarSocialLinkItemProps
->(function NavbarSocialLinkItem(
-  { uniquePath, label, href, icon: Icon, onMoveActiveMarker, activeMarker },
-  ref
-) {
-  const isActive = activeMarker?.targetPath === uniquePath;
-  const itemClass = navbarItem({ isActive }).social();
-
-  const handlePointerEnter = () => {
-    onMoveActiveMarker(uniquePath);
-  };
-
+const NavbarSocialLinkItem: React.FC<NavbarSocialLinkItemProps> = ({
+  label,
+  href,
+  icon: Icon,
+  onHover,
+  isActive,
+}) => {
   return (
     <a
-      ref={ref}
       aria-label={label}
       target="_blank"
       href={href}
-      className={itemClass}
-      onPointerEnter={handlePointerEnter}
+      className={navbarItem({ isActive }).social()}
+      onPointerEnter={(event) => {
+        if (event.pointerType !== "touch") {
+          onHover();
+        }
+      }}
     >
+      <NavbarMarker isActive={isActive} />
       <Icon className="size-5" />
     </a>
   );
-});
+};
+
+const NavbarMarker: React.FC<{ isActive: boolean }> = ({ isActive }) => {
+  if (!isActive) {
+    return null;
+  }
+
+  return (
+    <motion.div
+      layoutId="active-marker"
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 -z-10 bg-navbar-foreground"
+      style={{ borderRadius: 9999 }}
+      transition={{ type: "spring", duration: 0.55 }}
+    />
+  );
+};
