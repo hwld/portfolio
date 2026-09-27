@@ -32,7 +32,7 @@ export default async function RootLayout({
         >
           <TocContextProvider>
             <body
-              className="min-h-screen bg-background font-sans text-sm font-normal text-foreground antialiased"
+              className="min-h-screen bg-background font-sans text-sm font-medium text-foreground antialiased"
               style={{ colorScheme: "dark" }}
             >
               <NuqsAdapter>{children}</NuqsAdapter>

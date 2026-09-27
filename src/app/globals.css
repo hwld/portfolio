@@ -2,7 +2,7 @@
 
 @theme {
   --font-*: initial;
-  --font-sans: Helvetica Neue, Arial, Hiragino Kaku Gothic ProN, Hiragino Sans,
+  --font-sans: "Helvetica Neue", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN",
     Meiryo, sans-serif;
 
   --color-background: var(--color-zinc-950);
