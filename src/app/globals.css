@@ -5,28 +5,28 @@
   --font-sans: "Helvetica Neue", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN",
     Meiryo, sans-serif;
 
-  --color-background: var(--color-zinc-950);
-  --color-background-muted: var(--color-zinc-700);
-  --color-background-hover: var(--color-zinc-800);
+  --color-background: var(--color-neutral-950);
+  --color-background-muted: var(--color-neutral-700);
+  --color-background-hover: var(--color-neutral-800);
 
-  --color-foreground: var(--color-zinc-300);
-  --color-foreground-strong: var(--color-zinc-50);
-  --color-foreground-muted: var(--color-zinc-400);
+  --color-foreground: var(--color-neutral-300);
+  --color-foreground-strong: var(--color-neutral-50);
+  --color-foreground-muted: var(--color-neutral-400);
 
-  --color-border: var(--color-zinc-700);
-  --color-border-strong: var(--color-zinc-600);
+  --color-border: var(--color-neutral-700);
+  --color-border-strong: var(--color-neutral-600);
 
-  --color-input-background: var(--color-zinc-800);
+  --color-input-background: var(--color-neutral-800);
 
-  --color-navbar-background: var(--color-zinc-950);
-  --color-navbar-background-muted: var(--color-zinc-800);
-  --color-navbar-background-hover: var(--color-zinc-700);
+  --color-navbar-background: var(--color-neutral-950);
+  --color-navbar-background-muted: var(--color-neutral-800);
+  --color-navbar-background-hover: var(--color-neutral-700);
 
-  --color-navbar-foreground: var(--color-zinc-100);
-  --color-navbar-foreground-muted: var(--color-zinc-400);
+  --color-navbar-foreground: var(--color-neutral-100);
+  --color-navbar-foreground-muted: var(--color-neutral-400);
 
   /* コントラスト小さくしたのでborderの幅を大きくしたい */
-  --color-navbar-border: var(--color-zinc-700);
+  --color-navbar-border: var(--color-neutral-700);
 
   --shadow-navbar: 0 20px 25px -5px rgba(0, 0, 0, 0.3),
     0 8px 10px -6px rgba(0, 0, 0, 0.3);

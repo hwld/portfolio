@@ -26,7 +26,7 @@ export const CodeCopyButton: React.FC<Props> = ({ codeId }) => {
     <button
       aria-label="コードをコピーする"
       onClick={handleCopyCode}
-      className="absolute top-2 right-2 grid size-8 place-items-center rounded-sm border border-zinc-500 bg-zinc-700 pb-px opacity-0 shadow-sm transition-all group-hover:opacity-100 hover:bg-zinc-600"
+      className="absolute top-2 right-2 grid size-8 place-items-center rounded-sm border border-neutral-500 bg-neutral-700 pb-px opacity-0 shadow-sm transition-all group-hover:opacity-100 hover:bg-neutral-600"
     >
       <Icon size="75%" />
     </button>

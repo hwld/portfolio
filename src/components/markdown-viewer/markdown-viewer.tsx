@@ -109,7 +109,7 @@ const Pre = ({
       <pre
         {...props}
         style={{ ...bgRemovedStyle }}
-        className="overflow-auto rounded-md border border-border bg-zinc-500/5 px-5 py-6 focus-visible:outline-hidden"
+        className="overflow-auto rounded-md border border-border bg-neutral-500/5 px-5 py-6 focus-visible:outline-hidden"
       />
     </div>
   );
