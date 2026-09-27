@@ -29,7 +29,7 @@
     "gray-matter": "^4.0.3",
     "hast-util-to-jsx-runtime": "^2.3.6",
     "mdast-util-toc": "^7.1.0",
-    "motion": "^12.38.0",
+    "motion": "^13.4.4",
     "next": "16.2.4",
     "nuqs": "^2.8.9",
     "react": "19.2.5",
